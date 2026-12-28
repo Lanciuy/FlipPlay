@@ -1,9 +1,11 @@
 # FlipPlay2 — REST API & Fullstack Integration (Modul 4, 5 & 6)
 
-Aplikasi **FlipPlay2** adalah platform hiburan digital terpadu (Anime, Drama, Manga, Light Novel) yang dikembangkan secara bertahap dari Modul 4 hingga Modul 6:
+Aplikasi **FlipPlay2** adalah platform hiburan digital terpadu (Film, Anime, Drama, Manga, Light Novel) yang dikembangkan secara bertahap dari Modul 4 hingga Modul 6:
 - **Modul 4 (`modul-4-demo`)**: Laravel 12 REST API (CRUD Media, Migration, Eloquent Relationship `belongsToMany`, Form Request Validation, API Resource `whenLoaded`, Custom Action Koleksi).
 - **Modul 5 (`modul-5-demo`)**: Autentikasi JWT (`php-open-source-saver/jwt-auth`), Middleware `auth:api` & RBAC (`CheckRole`: `user` vs `creator`), Creator Studio, File Upload ke disk `public`, dan konfigurasi CORS.
-- **Modul 6 (`modul-6-demo`)**: Integrasi Frontend Vanilla JS + Tailwind CSS v4 (`D:\Download\app\laragon\www\flipplay2-frontend`), fungsi terpusat `apiFetch`, Route Guard Creator Studio, Dokumentasi lengkap, dan Postman Collection.
+- **Modul 6 (`modul-6-demo`)**: Integrasi Frontend Vanilla JS + Tailwind CSS v4 (`../flipplay2-frontend`), fungsi terpusat `apiFetch` (dengan silent JWT refresh), Route Guard Creator Studio, Dokumentasi lengkap, dan Postman Collection.
+
+> Lihat panduan lengkap monorepo (instalasi, seluruh fitur + cara penggunaan, referensi 22 endpoint API, dan troubleshooting) di [`../README.md`](../README.md).
 
 ## Teknologi yang Digunakan
 - **Backend**: Laravel 12, PHP 8.2, MySQL (`flipplay2`), `php-open-source-saver/jwt-auth` (dengan `paragonie/sodium_compat_ext_sodium` untuk kompatibilitas PHP 8.2 tanpa edit `php.ini`).
@@ -21,7 +23,7 @@ Aplikasi **FlipPlay2** adalah platform hiburan digital terpadu (Anime, Drama, Ma
 
 ## Struktur Folder
 
-### Backend (`D:\Download\app\laragon\www\flipplay2`)
+### Backend (`flipplay2/`)
 ```text
 flipplay2/
 ├── app/
@@ -41,7 +43,7 @@ flipplay2/
 └── README.md
 ```
 
-### Frontend (`D:\Download\app\laragon\www\flipplay2-frontend`)
+### Frontend (`flipplay2-frontend/`)
 ```text
 flipplay2-frontend/
 ├── css/                       # main.css -> output.css (Tailwind CSS v4)
@@ -66,7 +68,7 @@ flipplay2-frontend/
 1. Pastikan MySQL Laragon aktif dan buat database baru bernama **`flipplay2`**.
 2. Masuk ke folder backend:
    ```powershell
-   cd D:\Download\app\laragon\www\flipplay2
+   cd flipplay2
    ```
 3. Install dependency & siapkan `.env` (jika belum ada):
    ```powershell
@@ -91,7 +93,7 @@ flipplay2-frontend/
 
 1. Masuk ke folder frontend:
    ```powershell
-   cd D:\Download\app\laragon\www\flipplay2-frontend
+   cd flipplay2-frontend
    ```
 2. Install & compile Tailwind CSS (jika mengubah styling):
    ```powershell

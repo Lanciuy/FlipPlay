@@ -1,6 +1,8 @@
 # FlipPlay2 — Frontend (Cinema & Personal Media Archive)
 
-Frontend **FlipPlay2** dibangun menggunakan **HTML5 Semantik**, **Tailwind CSS v4**, dan **Vanilla JavaScript (ES6+ Modules)** yang terintegrasi penuh dengan REST API **Laravel 12** (`D:\Download\app\laragon\www\flipplay2`), lengkap dengan autentikasi JWT, RBAC (`user` vs `creator`), upload cover menggunakan `FormData`, serta pelacak progres pribadi.
+Frontend **FlipPlay2** dibangun menggunakan **HTML5 Semantik**, **Tailwind CSS v4**, dan **Vanilla JavaScript (ES6+ Modules)** yang terintegrasi penuh dengan REST API **Laravel 12** (`../flipplay2`), lengkap dengan autentikasi JWT (plus silent auto-refresh), RBAC (`user` vs `creator`), upload/hapus cover menggunakan `FormData`, serta pelacak progres pribadi.
+
+> Lihat dokumentasi lengkap monorepo beserta panduan penggunaan setiap fitur di [`../README.md`](../README.md).
 
 ---
 
@@ -33,7 +35,7 @@ Frontend **FlipPlay2** dibangun menggunakan **HTML5 Semantik**, **Tailwind CSS v
 1. Pastikan MySQL Laragon aktif dan database **`flipplay2`** sudah dibuat.
 2. Masuk ke folder backend:
    ```powershell
-   cd D:\Download\app\laragon\www\flipplay2
+   cd flipplay2
    ```
 3. Install dependency dan siapkan environment (jika baru pertama kali):
    ```powershell
@@ -59,7 +61,7 @@ Frontend **FlipPlay2** dibangun menggunakan **HTML5 Semantik**, **Tailwind CSS v
 
 1. Masuk ke folder frontend:
    ```powershell
-   cd D:\Download\app\laragon\www\flipplay2-frontend
+   cd flipplay2-frontend
    ```
 2. Install dependency dan build Tailwind CSS v4:
    ```powershell
@@ -99,8 +101,9 @@ Accept: application/json
 | Method | Endpoint | Auth | Role | Deskripsi |
 | :--- | :--- | :--- | :--- | :--- |
 | `POST` | `/api/auth/register` | Tidak | Public | Mendaftarkan akun baru (role selalu default `user`) |
-| `POST` | `/api/auth/login` | Tidak | Public | Login dan mengembalikan token JWT serta data user |
-| `GET` | `/api/auth/me` | Ya (Bearer) | `user`, `creator` | Mengambil profil pengguna aktif (dipakai route guard) |
+| `POST` | `/api/auth/login` | Tidak | Public | Login dan mengembalikan token JWT, `expires_in`, serta data user |
+| `POST` | `/api/auth/refresh` | Token Lama | Public | Memperbarui token JWT yang masih dalam jendela refresh |
+| `GET` | `/api/auth/me` | Ya (Bearer) | `user`, `creator` | Mengambil profil pengguna aktif (dipakai route guard & verifikasi sesi) |
 | `POST` | `/api/auth/logout` | Ya (Bearer) | `user`, `creator` | Logout dan mem-blacklist token JWT aktif |
 | `GET` | `/api/media` | Tidak | Public | Daftar katalog media (`?page=&per_page=&search=&type=`) |
 | `GET` | `/api/media/{media}` | Tidak | Public | Detail satu media beserta `creator`, `users`, dan `cover_url` |
@@ -113,7 +116,8 @@ Accept: application/json
 | `GET` | `/api/users/{user}/collection` | Ya (Bearer) | Pemilik / `creator` | Menampilkan koleksi milik user tertentu |
 | `POST` | `/api/users/{user}/collection` | Ya (Bearer) | Pemilik / `creator` | Menambahkan media ke koleksi user tertentu |
 | `DELETE` | `/api/users/{user}/collection/{media}` | Ya (Bearer) | Pemilik / `creator` | Menghapus media dari koleksi user tertentu |
-| `GET` | `/api/creator/media` | Ya (Bearer) | `creator` | Daftar media untuk tabel Creator Studio |
+| `GET` | `/api/creator/stats` | Ya (Bearer) | `creator` | Statistik agregat katalog untuk KPI Creator Studio |
+| `GET` | `/api/creator/media` | Ya (Bearer) | `creator` | Daftar media untuk tabel Creator Studio (filter & pagination server-side) |
 | `POST` | `/api/creator/media` | Ya (Bearer) | `creator` | Tambah konten baru di Creator Studio (`FormData` + `cover`) |
 | `GET` | `/api/creator/media/{media}` | Ya (Bearer) | `creator` | Detail konten di Creator Studio |
 | `PUT/PATCH` | `/api/creator/media/{media}` | Ya (Bearer) | `creator` | Perbarui konten (`POST` + `_method=PATCH` untuk file upload) |
@@ -137,7 +141,7 @@ Status rilis: `ongoing`, `completed`, `upcoming`.
 Koleksi Postman siap impor tersedia langsung di proyek ini:
 - [`postman/FlipPlay2_Modul6.postman_collection.json`](./postman/FlipPlay2_Modul6.postman_collection.json)
 
-Salinan koleksi Modul 4, 5, dan 6 juga tersedia di `D:\Download\app\laragon\www\flipplay2\postman\`.
+Salinan koleksi Modul 4, 5, dan 6 juga tersedia di [`../flipplay2/postman/`](../flipplay2/postman).
 
 ### Cara Menggunakan
 1. Buka Postman → **Import** → pilih `postman/FlipPlay2_Modul6.postman_collection.json`.
