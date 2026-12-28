@@ -1,0 +1,22 @@
+# Laragon default root file
+/index.php
+
+# Dependencies
+**/node_modules/
+/flipplay2/vendor/
+
+# Environment & secrets
+**/.env
+**/.env.backup
+**/.env.production
+!**/.env.example
+**/auth.json
+/flipplay2/storage/*.key
+
+# OS, IDE & caches
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+/flipplay2/.phpunit.cache
+/flipplay2/.phpunit.result.cache

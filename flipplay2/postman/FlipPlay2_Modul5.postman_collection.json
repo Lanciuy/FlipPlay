@@ -1,0 +1,274 @@
+{
+  "info": {
+    "name": "FlipPlay2 - Modul 5 REST API (JWT, RBAC & Upload)",
+    "description": "Postman Collection untuk Demo Modul 5 FlipPlay2: Autentikasi JWT, RBAC (user vs creator), Creator Studio CRUD, File Upload Cover, dan Error Testing.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8000/api" },
+    { "key": "user_token", "value": "" },
+    { "key": "creator_token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "POST Register (Role Ignored -> Default User)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Pengguna Baru\",\n  \"email\": \"baru@flipplay2.test\",\n  \"password\": \"password123\",\n  \"role\": \"creator\"\n}"
+            },
+            "url": "{{base_url}}/auth/register"
+          }
+        },
+        {
+          "name": "POST Login User",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@flipplay2.test\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": "{{base_url}}/auth/login"
+          }
+        },
+        {
+          "name": "POST Login Creator",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"creator@flipplay2.test\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": "{{base_url}}/auth/login"
+          }
+        },
+        {
+          "name": "GET Me (Protected)",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{user_token}}", "type": "string" }] },
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/auth/me"
+          }
+        },
+        {
+          "name": "POST Logout (Blacklist Token)",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{user_token}}", "type": "string" }] },
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/auth/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Public Media",
+      "item": [
+        {
+          "name": "GET All Media",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/media?page=1"
+          }
+        },
+        {
+          "name": "GET Search Media",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/media?search=titan&type=anime"
+          }
+        },
+        {
+          "name": "GET Media Detail",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/media/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "User Collection (auth:api)",
+      "item": [
+        {
+          "name": "GET My Collection",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{user_token}}", "type": "string" }] },
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/collection"
+          }
+        },
+        {
+          "name": "POST Add to My Collection",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{user_token}}", "type": "string" }] },
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"media_id\": 2\n}" },
+            "url": "{{base_url}}/collection"
+          }
+        },
+        {
+          "name": "DELETE Remove from My Collection",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{user_token}}", "type": "string" }] },
+            "method": "DELETE",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/collection/2"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Creator Studio (role:creator)",
+      "item": [
+        {
+          "name": "GET Studio Media List",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{creator_token}}", "type": "string" }] },
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/creator/media"
+          }
+        },
+        {
+          "name": "POST Create Media + Upload Cover",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{creator_token}}", "type": "string" }] },
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "title", "value": "Dandadan", "type": "text" },
+                { "key": "type", "value": "anime", "type": "text" },
+                { "key": "genre", "value": "Action, Supernatural, Comedy", "type": "text" },
+                { "key": "rating", "value": "8.7", "type": "text" },
+                { "key": "release_year", "value": "2024", "type": "text" },
+                { "key": "episodes_or_chapters", "value": "12", "type": "text" },
+                { "key": "status", "value": "completed", "type": "text" },
+                { "key": "synopsis", "value": "Petualangan supernatural penuh aksi dan komedi.", "type": "text" },
+                { "key": "cover", "type": "file", "src": "" }
+              ]
+            },
+            "url": "{{base_url}}/creator/media"
+          }
+        },
+        {
+          "name": "POST (_method=PATCH) Update Media + Cover",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{creator_token}}", "type": "string" }] },
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "_method", "value": "PATCH", "type": "text" },
+                { "key": "rating", "value": "9.0", "type": "text" },
+                { "key": "status", "value": "ongoing", "type": "text" },
+                { "key": "cover", "type": "file", "src": "" }
+              ]
+            },
+            "url": "{{base_url}}/creator/media/1"
+          }
+        },
+        {
+          "name": "DELETE Media",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{creator_token}}", "type": "string" }] },
+            "method": "DELETE",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/creator/media/9"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Error & Security Testing",
+      "item": [
+        {
+          "name": "GET Me Without Token (401)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/auth/me"
+          }
+        },
+        {
+          "name": "GET Creator Studio as User (403)",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{user_token}}", "type": "string" }] },
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/creator/media"
+          }
+        },
+        {
+          "name": "POST Creator Media as User (403)",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{user_token}}", "type": "string" }] },
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"Blocked\",\n  \"type\": \"anime\",\n  \"genre\": \"Action\"\n}" },
+            "url": "{{base_url}}/creator/media"
+          }
+        },
+        {
+          "name": "POST Login Wrong Password (401)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@flipplay2.test\",\n  \"password\": \"salahbanget\"\n}"
+            },
+            "url": "{{base_url}}/auth/login"
+          }
+        },
+        {
+          "name": "POST Invalid Media Data (422)",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{creator_token}}", "type": "string" }] },
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"\",\n  \"type\": \"film\",\n  \"rating\": 99\n}" },
+            "url": "{{base_url}}/creator/media"
+          }
+        }
+      ]
+    }
+  ]
+}

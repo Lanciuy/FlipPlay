@@ -1,0 +1,169 @@
+{
+  "info": {
+    "name": "FlipPlay2 - Modul 4 REST API",
+    "description": "Postman Collection untuk Demo Modul 4 FlipPlay2 (CRUD, Eloquent Relationship, Validation, Custom Action).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "Media CRUD",
+      "item": [
+        {
+          "name": "GET All Media",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/media?page=1"
+          }
+        },
+        {
+          "name": "GET Search Media by Title",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/media?search=frieren"
+          }
+        },
+        {
+          "name": "GET Filter Media by Type",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/media?type=anime"
+          }
+        },
+        {
+          "name": "GET Media Detail (with Users)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/media/1"
+          }
+        },
+        {
+          "name": "POST Create Media (Happy Path)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Solo Leveling\",\n  \"type\": \"anime\",\n  \"genre\": \"Action, Fantasy\",\n  \"synopsis\": \"Sung Jinwoo menjadi hunter terkuat.\",\n  \"rating\": 8.6,\n  \"release_year\": 2024,\n  \"episodes_or_chapters\": 12,\n  \"status\": \"completed\"\n}"
+            },
+            "url": "{{base_url}}/media"
+          }
+        },
+        {
+          "name": "PATCH Update Media",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rating\": 8.9,\n  \"status\": \"ongoing\"\n}"
+            },
+            "url": "{{base_url}}/media/1"
+          }
+        },
+        {
+          "name": "DELETE Media",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/media/9"
+          }
+        }
+      ]
+    },
+    {
+      "name": "User Collection (Custom Action)",
+      "item": [
+        {
+          "name": "GET User Collection",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/users/1/collection"
+          }
+        },
+        {
+          "name": "POST Add Media to Collection",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"media_id\": 2\n}"
+            },
+            "url": "{{base_url}}/users/1/collection"
+          }
+        },
+        {
+          "name": "DELETE Remove Media from Collection",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/users/1/collection/2"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Error Testing (Failure Path)",
+      "item": [
+        {
+          "name": "POST Invalid Media (422)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"\",\n  \"type\": \"invalid\",\n  \"rating\": 15\n}"
+            },
+            "url": "{{base_url}}/media"
+          }
+        },
+        {
+          "name": "GET Non-existent Media (404)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/media/9999"
+          }
+        },
+        {
+          "name": "POST Duplicate Collection Item (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"media_id\": 1\n}"
+            },
+            "url": "{{base_url}}/users/1/collection"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daftar Akun — FlipPlay2</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e5482e'/%3E%3Cpath d='M12 9.2v13.6a1 1 0 0 0 1.5.86l10.6-6.8a1 1 0 0 0 0-1.72L13.5 8.34A1 1 0 0 0 12 9.2Z' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("flipplay2_theme");
+        document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./css/output.css" />
+</head>
+<body class="flex min-h-screen flex-col bg-fp-bg text-fp-text">
+  <header class="border-b border-fp-border bg-fp-bg/92">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <a href="./index.html" class="group flex items-center gap-2.5 text-fp-text">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-fp-accent text-white transition group-hover:bg-fp-accent-hover" aria-hidden="true">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z" />
+          </svg>
+        </span>
+        <span class="font-display text-xl font-semibold tracking-tight">FlipPlay<span class="text-fp-accent">2</span></span>
+      </a>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          type="button"
+          data-theme-toggle
+          class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-fp-border bg-fp-surface text-fp-text-secondary transition hover:border-fp-border-strong hover:text-fp-text"
+          aria-label="Ganti tema"
+        >
+          <span data-theme-icon></span>
+        </button>
+        <a href="./index.html" class="text-xs font-semibold text-fp-text-secondary transition hover:text-fp-text">&larr; Katalog</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="mx-auto grid w-full max-w-6xl flex-1 grid-cols-1 items-center gap-10 px-4 py-10 sm:px-6 lg:grid-cols-12 lg:px-8">
+    <!-- Left Editorial Showcase Panel -->
+    <aside class="hidden lg:col-span-5 lg:block fp-stagger-item" style="--fp-delay: 40ms;">
+      <div data-auth-showcase class="relative overflow-hidden rounded-2xl border border-fp-border bg-fp-surface p-8">
+        <div class="pointer-events-none absolute -right-10 -top-10 h-44 w-44 rounded-full border border-fp-accent/20" aria-hidden="true"></div>
+        <div class="pointer-events-none absolute -right-4 -top-4 h-28 w-28 rounded-full border border-fp-gold/20" aria-hidden="true"></div>
+
+        <!-- Layered mini editorial print motif -->
+        <div class="mb-6 flex items-center gap-3" aria-hidden="true">
+          <div class="relative h-20 w-14 -rotate-6 rounded-lg border border-fp-border-strong bg-gradient-to-br from-[#141820] to-[#252e3c] p-2 shadow-lg">
+            <span class="block h-0.5 w-5 bg-[#e09f3e]"></span>
+            <span class="mt-2 block font-display text-[8px] leading-tight text-[#f3f0e8]">DRAMA</span>
+            <span class="mt-5 block font-mono text-[8px] text-[#e09f3e]">&#9733; 8.8</span>
+          </div>
+          <div class="relative -ml-5 h-20 w-14 rotate-3 rounded-lg border border-fp-border-strong bg-gradient-to-br from-[#211610] to-[#42281a] p-2 shadow-lg">
+            <span class="block h-0.5 w-5 bg-[#e27a44]"></span>
+            <span class="mt-2 block font-display text-[8px] leading-tight text-[#f5ece0]">NOVEL</span>
+            <span class="mt-5 block font-mono text-[8px] text-[#e27a44]">&#9733; 8.7</span>
+          </div>
+        </div>
+
+        <p class="fp-rule-label font-mono text-[10px] font-semibold tracking-[0.16em] text-fp-accent uppercase">
+          Bergabung
+        </p>
+        <h2 class="mt-4 font-display text-4xl font-semibold tracking-tight text-fp-text leading-[1.08]">
+          Bangun daftar tontonan &amp; bacaan versimu.
+        </h2>
+        <p class="mt-4 text-sm leading-relaxed text-fp-text-secondary">
+          Akun baru otomatis terdaftar sebagai pembaca/penonton (<span class="font-mono text-fp-text">user</span>) dengan akses penuh ke koleksi pribadi dan pelacak progres.
+        </p>
+
+        <div class="mt-8 grid grid-cols-2 gap-3 border-t border-fp-border pt-6">
+          <div class="rounded-xl border border-fp-border bg-fp-surface-subtle p-3.5">
+            <p class="font-mono text-xl font-semibold text-fp-gold">5</p>
+            <p class="mt-0.5 text-[11px] text-fp-text-secondary">Format media: Film, Anime, Manga, Drama, Light Novel</p>
+          </div>
+          <div class="rounded-xl border border-fp-border bg-fp-surface-subtle p-3.5">
+            <p class="font-mono text-xl font-semibold text-fp-accent">JSON</p>
+            <p class="mt-0.5 text-[11px] text-fp-text-secondary">Ekspor &amp; impor cadangan catatan pribadimu</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Register Form -->
+    <section class="lg:col-span-7 fp-stagger-item" style="--fp-delay: 110ms;">
+      <div class="mx-auto w-full max-w-md rounded-2xl border border-fp-border bg-fp-surface p-6 sm:p-8">
+        <p class="font-mono text-[10px] font-semibold tracking-[0.16em] text-fp-muted uppercase">Akun Baru</p>
+        <h1 class="mt-1.5 font-display text-3xl font-semibold tracking-tight text-fp-text">Daftar FlipPlay2</h1>
+        <p class="mt-1.5 text-sm text-fp-text-secondary">Gratis dan siap digunakan untuk mencatat seluruh koleksimu.</p>
+
+        <div id="auth-banner" class="mt-5 hidden" role="alert"></div>
+
+        <form id="register-form" class="mt-6 space-y-4" novalidate>
+          <div>
+            <label for="name" class="mb-1.5 block text-xs font-semibold text-fp-text">Nama Lengkap</label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              placeholder="Masukkan nama lengkap"
+              class="w-full rounded-lg border border-fp-border bg-fp-bg px-3.5 py-2.5 text-sm text-fp-text placeholder:text-fp-muted outline-none transition focus:border-fp-accent"
+            />
+            <p id="error-name" class="mt-1 hidden text-xs text-fp-danger"></p>
+          </div>
+
+          <div>
+            <label for="email" class="mb-1.5 block text-xs font-semibold text-fp-text">Email</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder="nama@email.com"
+              class="w-full rounded-lg border border-fp-border bg-fp-bg px-3.5 py-2.5 text-sm text-fp-text placeholder:text-fp-muted outline-none transition focus:border-fp-accent"
+            />
+            <p id="error-email" class="mt-1 hidden text-xs text-fp-danger"></p>
+          </div>
+
+          <div>
+            <label for="password" class="mb-1.5 block text-xs font-semibold text-fp-text">Password</label>
+            <div class="relative">
+              <input
+                id="password"
+                name="password"
+                type="password"
+                autocomplete="new-password"
+                placeholder="Minimal 6 karakter"
+                class="w-full rounded-lg border border-fp-border bg-fp-bg py-2.5 pl-3.5 pr-10 text-sm text-fp-text placeholder:text-fp-muted outline-none transition focus:border-fp-accent"
+              />
+              <button
+                type="button"
+                data-toggle-password="password"
+                aria-label="Tampilkan password"
+                class="absolute right-2.5 top-1/2 -translate-y-1/2 cursor-pointer rounded p-1 text-fp-muted hover:text-fp-text"
+              >
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+
+            <!-- Live Password Strength Meter -->
+            <div id="strength-meter" class="mt-2 hidden">
+              <div class="grid grid-cols-3 gap-1.5">
+                <div data-strength-bar="1" class="h-1 rounded-full bg-fp-surface-raised transition-colors"></div>
+                <div data-strength-bar="2" class="h-1 rounded-full bg-fp-surface-raised transition-colors"></div>
+                <div data-strength-bar="3" class="h-1 rounded-full bg-fp-surface-raised transition-colors"></div>
+              </div>
+              <p id="strength-label" class="mt-1 font-mono text-[10px] text-fp-muted"></p>
+            </div>
+
+            <p id="error-password" class="mt-1 hidden text-xs text-fp-danger"></p>
+          </div>
+
+          <button
+            id="submit-btn"
+            type="submit"
+            class="w-full cursor-pointer rounded-xl bg-fp-accent px-4 py-3 text-sm font-semibold text-white transition hover:bg-fp-accent-hover disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            Buat Akun
+          </button>
+        </form>
+
+        <p class="mt-5 text-center text-xs text-fp-text-secondary">
+          Sudah punya akun?
+          <a href="./login.html" class="font-semibold text-fp-accent hover:underline">Masuk di sini</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/registerPage.js"></script>
+</body>
+</html>

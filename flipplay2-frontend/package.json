@@ -1,0 +1,15 @@
+{
+  "name": "flipplay2-frontend",
+  "version": "1.0.0",
+  "description": "Demo Modul 6 - Frontend FlipPlay2 terintegrasi dengan Laravel 12 REST API (JWT, RBAC, File Upload)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:css": "npx @tailwindcss/cli -i ./css/main.css -o ./css/output.css",
+    "watch:css": "npx @tailwindcss/cli -i ./css/main.css -o ./css/output.css --watch"
+  },
+  "dependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.1.0"
+  }
+}
